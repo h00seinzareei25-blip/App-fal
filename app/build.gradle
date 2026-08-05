@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ir.daftar.jafr'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ir.daftar.jafr"
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName "1.3.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Pure platform WebView — no AndroidX to keep APK simple and conflict-free
+}

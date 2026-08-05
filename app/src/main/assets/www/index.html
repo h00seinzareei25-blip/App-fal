@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A120B" />
+  <title>دفتر جفر</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="paper-noise"></div>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" id="btnBack" hidden aria-label="بازگشت">←</button>
+      <div class="brand">
+        <div class="brand-mark">۞</div>
+        <div>
+          <h1 id="pageTitle">دفتر جفر</h1>
+          <p class="subtitle" id="pageSub">کارگاه خصوصی علوم غریبه</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="view-home" class="view active">
+      <section class="hero-seal">
+        <div class="seal">
+          <span>جفر</span>
+          <small>رمل · ابجد · زایچه</small>
+        </div>
+        <p class="hero-line">نیت کن، محاسبه کن، حکم بنویس.</p>
+      </section>
+
+      <nav class="module-grid">
+        <button class="mod" data-go="abjad"><span class="mod-glyph">أ</span><span>ابجدخانه</span><em>کبیر · صغیر · وسیط</em></button>
+        <button class="mod" data-go="abjadFal"><span class="mod-glyph">ف</span><span>فال ابجد موضوعی</span><em>ازدواج · مال · سفر · عمر</em></button>
+        <button class="mod" data-go="sheikh"><span class="mod-glyph">ش</span><span>فال شیخ بهایی</span><em>جدول حروف · نیت</em></button>
+        <button class="mod" data-go="varagh"><span class="mod-glyph">♥</span><span>فال ورق</span><em>پاسور · ۳ و ۷ کارتی</em></button>
+        <button class="mod" data-go="zayche"><span class="mod-glyph">☉</span><span>زایچه نجومی</span><em>طالع · بیوت · اختیارات</em></button>
+        <button class="mod" data-go="ramal"><span class="mod-glyph">∵</span><span>رمل</span><em>شانزده خانه کامل</em></button>
+        <button class="mod" data-go="jafr"><span class="mod-glyph">ج</span><span>جفر سنگین</span><em>تکسیر · بسط · مستحصله</em></button>
+        <button class="mod" data-go="awfaq"><span class="mod-glyph">▣</span><span>اوفاق</span><em>مربع‌های عددی</em></button>
+        <button class="mod" data-go="talisman"><span class="mod-glyph">۝</span><span>طلسم‌ساز</span><em>وفق · حرز · دعا</em></button>
+        <button class="mod" data-go="khatm"><span class="mod-glyph">ھ</span><span>ختم و ادعیه</span><em>کتابخانه عملی</em></button>
+        <button class="mod" data-go="journal"><span class="mod-glyph">☰</span><span>دفتر اعمال</span><em>آرشیو شخصی</em></button>
+        <button class="mod" data-go="library"><span class="mod-glyph">ن</span><span>دانشنامه</span><em>جداول و قواعد</em></button>
+      </nav>
+    </main>
+
+    <!-- ABJAD -->
+    <main id="view-abjad" class="view">
+      <section class="panel">
+        <label>عبارت یا نام</label>
+        <input id="abjadInput" class="ink" type="text" placeholder="مثال: علی بن ابی‌طالب" />
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="abjadMalfuz" /> حساب ملفوظ</label>
+        </div>
+        <button class="btn primary" id="abjadCalc">محاسبه ابجد</button>
+        <div id="abjadResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- ABJAD TOPICAL FAL -->
+    <main id="view-abjadFal" class="view">
+      <section class="panel">
+        <label>نوع فال</label>
+        <select id="afTopic" class="ink"></select>
+        <label>نام سائل</label>
+        <input id="afName" class="ink" type="text" />
+        <div id="afMotherWrap" hidden>
+          <label>نام مادر</label>
+          <input id="afMother" class="ink" type="text" />
+        </div>
+        <div id="afOtherWrap" hidden>
+          <label>نام طرف مقابل</label>
+          <input id="afOther" class="ink" type="text" />
+        </div>
+        <div id="afWishWrap" hidden>
+          <label>متن حاجت / مطلوب</label>
+          <input id="afWish" class="ink" type="text" />
+        </div>
+        <button class="btn primary" id="afRun">گرفتن فال ابجد</button>
+        <div id="afResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- SHEIKH BAHA'I -->
+    <main id="view-sheikh" class="view">
+      <section class="panel">
+        <label>نیت / جدول</label>
+        <select id="sbTopic" class="ink"></select>
+        <div id="sbPoem" class="hint"></div>
+        <p class="hint">صلوات بفرست، نیت کن، سپس روی یک حرف جدول بزن. شمارش شش‌شش انجام می‌شود.</p>
+        <div id="sbTable" class="sb-wrap"></div>
+        <div id="sbResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- VARAGH / CARDS -->
+    <main id="view-varagh" class="view">
+      <section class="panel">
+        <label>نیت</label>
+        <textarea id="vrNiyat" class="ink" rows="2" placeholder="سوال یا نیت خود را بنویس..."></textarea>
+        <label>روش</label>
+        <select id="vrSpread" class="ink"></select>
+        <button class="btn primary" id="vrRun">بر زدن و کشیدن ورق</button>
+        <div id="vrResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- ZAYCHE -->
+    <main id="view-zayche" class="view">
+      <section class="panel">
+        <label>نام (اختیاری)</label>
+        <input id="zyName" class="ink" type="text" />
+        <label>تاریخ تولد (میلادی)</label>
+        <div class="grid-2">
+          <div>
+            <label>سال</label>
+            <input id="zyYear" class="ink" type="number" placeholder="1990" />
+          </div>
+          <div>
+            <label>ماه</label>
+            <input id="zyMonth" class="ink" type="number" min="1" max="12" placeholder="7" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>روز</label>
+            <input id="zyDay" class="ink" type="number" min="1" max="31" placeholder="15" />
+          </div>
+          <div>
+            <label>ساعت</label>
+            <input id="zyHour" class="ink" type="number" min="0" max="23" value="12" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>دقیقه</label>
+            <input id="zyMinute" class="ink" type="number" min="0" max="59" value="0" />
+          </div>
+          <div>
+            <label>اختلاف ساعت (ایران ۳.۵)</label>
+            <input id="zyTz" class="ink" type="number" step="0.5" value="3.5" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>عرض جغرافیایی</label>
+            <input id="zyLat" class="ink" type="number" step="0.01" value="35.70" />
+          </div>
+          <div>
+            <label>طول جغرافیایی</label>
+            <input id="zyLon" class="ink" type="number" step="0.01" value="51.42" />
+          </div>
+        </div>
+        <label>موضوع حکم / اختیارات</label>
+        <select id="zyQuestion" class="ink"></select>
+        <button class="btn primary" id="zyRun">استخراج زایچه</button>
+        <p class="hint">پیش‌فرض مختصات تهران است؛ برای طالع دقیق‌تر ساعت و شهر تولد را درست وارد کن.</p>
+        <div id="zyResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- RAMAL -->
+    <main id="view-ramal" class="view">
+      <section class="panel">
+        <label>نیت / سؤال</label>
+        <textarea id="ramalNiyat" class="ink" rows="2" placeholder="نیت خود را بنویس..."></textarea>
+        <label>موضوع فال (برای دقت بیشتر)</label>
+        <select id="ramalTopic" class="ink">
+          <option value="auto">تشخیص خودکار از متن نیت</option>
+        </select>
+        <div class="btn-row">
+          <button class="btn primary" id="ramalAuto">ریختن نقطه خودکار</button>
+          <button class="btn" id="ramalManual">نقطه‌زنی دستی</button>
+        </div>
+        <div id="ramalManualBox" class="manual-box" hidden>
+          <p class="hint">برای هر سطر با انگشت نقطه بگذار؛ سپس زوج/فرد را ثبت کن.</p>
+          <div id="ramalDotsPad" class="dots-pad"></div>
+          <div class="btn-row">
+            <button class="btn" id="ramalDotAdd">· نقطه</button>
+            <button class="btn" id="ramalLineDone">ثبت سطر</button>
+            <button class="btn danger" id="ramalResetManual">از نو</button>
+          </div>
+          <div id="ramalManualStatus" class="hint"></div>
+        </div>
+        <div id="ramalResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- JAFR -->
+    <main id="view-jafr" class="view">
+      <section class="panel">
+        <label>سؤال</label>
+        <textarea id="jafrQuestion" class="ink" rows="2" placeholder="سؤال را به فارسی بنویس..."></textarea>
+        <div class="grid-2">
+          <div>
+            <label>نام سائل</label>
+            <input id="jafrName" class="ink" type="text" />
+          </div>
+          <div>
+            <label>نام پدر</label>
+            <input id="jafrFather" class="ink" type="text" />
+          </div>
+        </div>
+        <label>روش</label>
+        <select id="jafrMethod" class="ink">
+          <option value="15">جفر پانزده‌سطری</option>
+          <option value="teksir">تکسیر صدر و مؤخر</option>
+          <option value="bast">بسط ملفوظی و حذف مکرر</option>
+          <option value="imtizaj">امتزاج سؤال و اسم</option>
+          <option value="laqt">لقط منفصل</option>
+        </select>
+        <button class="btn primary" id="jafrRun">اجرای جفر</button>
+        <div id="jafrResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- AWFAQ -->
+    <main id="view-awfaq" class="view">
+      <section class="panel">
+        <div class="grid-2">
+          <div>
+            <label>مرتبه وفق (فرد)</label>
+            <select id="awfaqOrder" class="ink">
+              <option value="3">۳×۳</option>
+              <option value="5" selected>۵×۵</option>
+              <option value="7">۷×۷</option>
+              <option value="9">۹×۹</option>
+            </select>
+          </div>
+          <div>
+            <label>عدد پایه / هدف</label>
+            <input id="awfaqBase" class="ink" type="number" value="1" />
+          </div>
+        </div>
+        <label>نام یا عبارت برای عددگذاری (اختیاری)</label>
+        <input id="awfaqName" class="ink" type="text" placeholder="اگر پر شود، ابجد کبیر مبنای وفق می‌شود" />
+        <button class="btn primary" id="awfaqBuild">ساخت وفق</button>
+        <div id="awfaqResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- TALISMAN -->
+    <main id="view-talisman" class="view">
+      <section class="panel">
+        <label>نوع عمل</label>
+        <select id="talType" class="ink"></select>
+        <div class="grid-2">
+          <div>
+            <label>نام صاحب عمل</label>
+            <input id="talName" class="ink" type="text" />
+          </div>
+          <div>
+            <label>نام مادر</label>
+            <input id="talMother" class="ink" type="text" />
+          </div>
+        </div>
+        <label>طرف مقابل (اختیاری)</label>
+        <input id="talTarget" class="ink" type="text" />
+        <label>نیت دقیق</label>
+        <textarea id="talNiyat" class="ink" rows="2"></textarea>
+        <button class="btn primary" id="talBuild">تولید طلسم / حرز</button>
+        <div id="talResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- KHATM -->
+    <main id="view-khatm" class="view">
+      <section class="panel">
+        <label>دسته</label>
+        <select id="khatmCat" class="ink"></select>
+        <div id="khatmList" class="khatm-list"></div>
+        <div id="khatmDetail" class="result parchment" hidden></div>
+      </section>
+    </main>
+
+    <!-- JOURNAL -->
+    <main id="view-journal" class="view">
+      <section class="panel">
+        <div class="btn-row">
+          <button class="btn" id="journalExport">خروجی متنی</button>
+          <button class="btn danger" id="journalClear">پاک کردن همه</button>
+        </div>
+        <div id="journalList" class="journal-list"></div>
+      </section>
+    </main>
+
+    <!-- LIBRARY -->
+    <main id="view-library" class="view">
+      <section class="panel">
+        <div id="libraryContent" class="result parchment lib"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/abjad.js"></script>
+  <script src="js/abjadFal.js"></script>
+  <script src="js/sheikhBahai.js"></script>
+  <script src="js/varagh.js"></script>
+  <script src="js/zayche.js"></script>
+  <script src="js/ramal.js"></script>
+  <script src="js/jafr.js"></script>
+  <script src="js/awfaq.js"></script>
+  <script src="js/talisman.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
