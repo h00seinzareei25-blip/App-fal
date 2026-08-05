@@ -99,10 +99,10 @@ window.Abjad = (function () {
 <h3>نتیجه ابجد</h3>
 <p><strong>عبارت:</strong> ${escapeHtml(result.text)}</p>
 <p class="muted">${result.malfuz ? 'حساب ملفوظ' : 'حساب مجمل'} · حروف: ${result.countLetters} · نقاط: ${result.countDots}</p>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>حرف</th><th>کبیر</th><th>صغیر</th></tr></thead>
   <tbody>${rows || '<tr><td colspan="3">حرف معتبری یافت نشد</td></tr>'}</tbody>
-</table>
+</table></div>
 <p><strong>مجموع کبیر:</strong> ${result.kabir}</p>
 <p><strong>صغیر (ردّ کبیر):</strong> ${result.saghir} <span class="muted">(جمع اجزا: ${result.saghirParts})</span></p>
 <p><strong>وسیط:</strong> ${result.wasit} <span class="muted">(جمع اجزا: ${result.wasitParts})</span></p>

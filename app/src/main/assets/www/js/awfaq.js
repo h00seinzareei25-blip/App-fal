@@ -55,7 +55,7 @@ window.Awfaq = (function () {
 <h3>وفق ${res.order}×${res.order}</h3>
 ${name ? `<p>مبنای عبارت: <strong>${name}</strong>${res.kabir != null ? ` (کبیر ${res.kabir})` : ''}</p>` : ''}
 <p class="muted">شروع عددی: ${res.start} · ثابت وفق (مجموع هر سطر): ${res.constant}</p>
-<div class="awfaq-grid" style="grid-template-columns:repeat(${res.order},auto)">${cells}</div>
+<div class="awfaq-wrap"><div class="awfaq-grid" style="grid-template-columns:repeat(${res.order},auto)">${cells}</div></div>
 <p>طرز کتابت: از سطر بالا سمت راست به چپ بنویس؛ حول مربع اسماء مناسب نیت را حلقه کن.</p>
 `;
   }

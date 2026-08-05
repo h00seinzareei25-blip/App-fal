@@ -112,6 +112,23 @@
   let manualParities = [];
   let currentDots = 0;
 
+  function initRamalTopics() {
+    const sel = $('ramalTopic');
+    const extras = (window.Ramal.topics || []).map(t =>
+      `<option value="${t.id}">${t.title}</option>`
+    ).join('');
+    sel.innerHTML = `<option value="auto">تشخیص خودکار از متن نیت</option>${extras}`;
+  }
+
+  function runRamal(chart, modeLabel) {
+    const niyat = $('ramalNiyat').value.trim();
+    const topicId = $('ramalTopic').value;
+    $('ramalResult').innerHTML = window.Ramal.render(chart, niyat, topicId);
+    appendSaveButton($('ramalResult'), 'رمل', niyat || modeLabel, () =>
+      window.Ramal.plainSummary(chart, niyat, topicId)
+    );
+  }
+
   function updateManualStatus() {
     $('ramalManualStatus').textContent = `سطرهای ثبت‌شده: ${manualParities.length}/16 · نقاط سطر جاری: ${currentDots}`;
     $('ramalDotsPad').textContent = '· '.repeat(currentDots).trim() || '—';
@@ -121,12 +138,7 @@
     $('ramalManualBox').hidden = true;
     const mothers = window.Ramal.mothersFromRandom();
     const chart = window.Ramal.buildChart(mothers);
-    const niyat = $('ramalNiyat').value.trim();
-    $('ramalResult').innerHTML = window.Ramal.render(chart, niyat);
-    appendSaveButton($('ramalResult'), 'رمل', niyat || 'رمل خودکار', () => {
-      const j = chart[14], s = chart[15];
-      return `قاضی: ${j.name} | عاقبت: ${s.name}`;
-    });
+    runRamal(chart, 'رمل خودکار');
   };
 
   $('ramalManual').onclick = () => {
@@ -147,12 +159,7 @@
     if (manualParities.length === 16) {
       const mothers = window.Ramal.mothersFromParity(manualParities);
       const chart = window.Ramal.buildChart(mothers);
-      const niyat = $('ramalNiyat').value.trim();
-      $('ramalResult').innerHTML = window.Ramal.render(chart, niyat);
-      appendSaveButton($('ramalResult'), 'رمل', niyat || 'رمل دستی', () => {
-        const j = chart[14], s = chart[15];
-        return `قاضی: ${j.name} | عاقبت: ${s.name}`;
-      });
+      runRamal(chart, 'رمل دستی');
       showToast('شانزده سطر کامل شد');
     }
   };
@@ -266,5 +273,6 @@
   $('btnBack').onclick = () => go('home');
 
   initTalTypes();
+  initRamalTopics();
   go('home');
 })();
