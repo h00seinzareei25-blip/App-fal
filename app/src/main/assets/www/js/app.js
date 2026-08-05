@@ -2,6 +2,8 @@
   const titles = {
     home: ['دفتر جفر', 'کارگاه خصوصی علوم غریبه'],
     abjad: ['ابجدخانه', 'کبیر · صغیر · وسیط · ملفوظ'],
+    abjadFal: ['فال ابجد موضوعی', 'ازدواج · مال · سفر · عمر · سازگاری'],
+    zayche: ['زایچه نجومی', 'طالع · کواکب · بیوت · اختیارات'],
     ramal: ['علم رمل', 'امّهات تا عاقبت'],
     jafr: ['جفر سنگین', 'تکسیر · بسط · مستحصله'],
     awfaq: ['اوفاق', 'مربع‌های وفق'],
@@ -106,6 +108,67 @@
     appendSaveButton($('abjadResult'), 'ابجد', text || 'محاسبه ابجد', () =>
       `کبیر ${res.kabir} | صغیر ${res.saghir} | وسیط ${res.wasit} | آحاد ${res.ahade}`
     );
+  };
+
+  // ---- Abjad topical fal ----
+  function syncAfFields() {
+    const id = $('afTopic').value;
+    const topic = (window.AbjadFal.topics || []).find(t => t.id === id);
+    const needs = topic ? topic.needs : ['name'];
+    $('afMotherWrap').hidden = !needs.includes('mother');
+    $('afOtherWrap').hidden = !needs.includes('other');
+    $('afWishWrap').hidden = !needs.includes('wish');
+  }
+
+  function initAfTopics() {
+    $('afTopic').innerHTML = window.AbjadFal.topics.map(t =>
+      `<option value="${t.id}">${t.title}</option>`
+    ).join('');
+    $('afTopic').onchange = syncAfFields;
+    syncAfFields();
+  }
+
+  $('afRun').onclick = () => {
+    try {
+      const res = window.AbjadFal.run($('afTopic').value, {
+        name: $('afName').value,
+        mother: $('afMother').value,
+        other: $('afOther').value,
+        wish: $('afWish').value
+      });
+      $('afResult').innerHTML = window.AbjadFal.render(res);
+      appendSaveButton($('afResult'), 'فال ابجد', res.topic.title, () => window.AbjadFal.plain(res));
+    } catch (e) {
+      showToast(e.message || 'خطا در فال');
+    }
+  };
+
+  // ---- Zayche ----
+  function initZyQuestions() {
+    $('zyQuestion').innerHTML = window.Zayche.QUESTIONS.map(q =>
+      `<option value="${q.id}">${q.title}</option>`
+    ).join('');
+  }
+
+  $('zyRun').onclick = () => {
+    try {
+      const chart = window.Zayche.build({
+        name: $('zyName').value,
+        year: $('zyYear').value,
+        month: $('zyMonth').value,
+        day: $('zyDay').value,
+        hour: $('zyHour').value,
+        minute: $('zyMinute').value,
+        tz: $('zyTz').value,
+        lat: $('zyLat').value,
+        lon: $('zyLon').value,
+        questionId: $('zyQuestion').value
+      });
+      $('zyResult').innerHTML = window.Zayche.render(chart);
+      appendSaveButton($('zyResult'), 'زایچه', chart.name || 'زایچه', () => window.Zayche.plain(chart));
+    } catch (e) {
+      showToast(e.message || 'خطا در زایچه');
+    }
   };
 
   // ---- Ramal ----
@@ -274,5 +337,7 @@
 
   initTalTypes();
   initRamalTopics();
+  initAfTopics();
+  initZyQuestions();
   go('home');
 })();
