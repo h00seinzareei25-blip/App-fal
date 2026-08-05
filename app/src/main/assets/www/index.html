@@ -33,6 +33,8 @@
       <nav class="module-grid">
         <button class="mod" data-go="abjad"><span class="mod-glyph">أ</span><span>ابجدخانه</span><em>کبیر · صغیر · وسیط</em></button>
         <button class="mod" data-go="abjadFal"><span class="mod-glyph">ف</span><span>فال ابجد موضوعی</span><em>ازدواج · مال · سفر · عمر</em></button>
+        <button class="mod" data-go="sheikh"><span class="mod-glyph">ش</span><span>فال شیخ بهایی</span><em>جدول حروف · نیت</em></button>
+        <button class="mod" data-go="varagh"><span class="mod-glyph">♥</span><span>فال ورق</span><em>پاسور · ۳ و ۷ کارتی</em></button>
         <button class="mod" data-go="zayche"><span class="mod-glyph">☉</span><span>زایچه نجومی</span><em>طالع · بیوت · اختیارات</em></button>
         <button class="mod" data-go="ramal"><span class="mod-glyph">∵</span><span>رمل</span><em>شانزده خانه کامل</em></button>
         <button class="mod" data-go="jafr"><span class="mod-glyph">ج</span><span>جفر سنگین</span><em>تکسیر · بسط · مستحصله</em></button>
@@ -78,6 +80,30 @@
         </div>
         <button class="btn primary" id="afRun">گرفتن فال ابجد</button>
         <div id="afResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- SHEIKH BAHA'I -->
+    <main id="view-sheikh" class="view">
+      <section class="panel">
+        <label>نیت / جدول</label>
+        <select id="sbTopic" class="ink"></select>
+        <div id="sbPoem" class="hint"></div>
+        <p class="hint">صلوات بفرست، نیت کن، سپس روی یک حرف جدول بزن. شمارش شش‌شش انجام می‌شود.</p>
+        <div id="sbTable" class="sb-wrap"></div>
+        <div id="sbResult" class="result parchment"></div>
+      </section>
+    </main>
+
+    <!-- VARAGH / CARDS -->
+    <main id="view-varagh" class="view">
+      <section class="panel">
+        <label>نیت</label>
+        <textarea id="vrNiyat" class="ink" rows="2" placeholder="سوال یا نیت خود را بنویس..."></textarea>
+        <label>روش</label>
+        <select id="vrSpread" class="ink"></select>
+        <button class="btn primary" id="vrRun">بر زدن و کشیدن ورق</button>
+        <div id="vrResult" class="result parchment"></div>
       </section>
     </main>
 
@@ -273,6 +299,8 @@
   <script src="js/data.js"></script>
   <script src="js/abjad.js"></script>
   <script src="js/abjadFal.js"></script>
+  <script src="js/sheikhBahai.js"></script>
+  <script src="js/varagh.js"></script>
   <script src="js/zayche.js"></script>
   <script src="js/ramal.js"></script>
   <script src="js/jafr.js"></script>

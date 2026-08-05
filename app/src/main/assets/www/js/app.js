@@ -3,6 +3,8 @@
     home: ['دفتر جفر', 'کارگاه خصوصی علوم غریبه'],
     abjad: ['ابجدخانه', 'کبیر · صغیر · وسیط · ملفوظ'],
     abjadFal: ['فال ابجد موضوعی', 'ازدواج · مال · سفر · عمر · سازگاری'],
+    sheikh: ['فال شیخ بهایی', 'جدول حروف · شمارش شش‌شش'],
+    varagh: ['فال ورق', 'پاسور · سه و هفت کارتی'],
     zayche: ['زایچه نجومی', 'طالع · کواکب · بیوت · اختیارات'],
     ramal: ['علم رمل', 'امّهات تا عاقبت'],
     jafr: ['جفر سنگین', 'تکسیر · بسط · مستحصله'],
@@ -39,6 +41,7 @@
     if (view === 'journal') renderJournal();
     if (view === 'khatm') renderKhatmCats();
     if (view === 'library') $('libraryContent').innerHTML = window.DJData.libraryHtml;
+    if (view === 'sheikh') refreshSheikhTable();
     window.scrollTo(0, 0);
   }
 
@@ -141,6 +144,58 @@
     } catch (e) {
       showToast(e.message || 'خطا در فال');
     }
+  };
+
+  // ---- Sheikh Baha'i ----
+  let sbPrepared = null;
+
+  function initSheikhTopics() {
+    $('sbTopic').innerHTML = window.SheikhBahai.TOPICS.map(t =>
+      `<option value="${t.id}">${t.title} — ${t.cat}</option>`
+    ).join('');
+    $('sbTopic').onchange = () => {
+      $('sbResult').innerHTML = '';
+      refreshSheikhTable();
+    };
+  }
+
+  function refreshSheikhTable() {
+    sbPrepared = window.SheikhBahai.prepare($('sbTopic').value);
+    $('sbPoem').textContent = sbPrepared.poem;
+    $('sbTable').innerHTML = window.SheikhBahai.renderTable(sbPrepared, -1);
+    bindSheikhCells();
+  }
+
+  function bindSheikhCells() {
+    $('sbTable').querySelectorAll('.sb-cell').forEach(btn => {
+      btn.onclick = () => {
+        const r = Number(btn.dataset.r);
+        const c = Number(btn.dataset.c);
+        const reading = window.SheikhBahai.readAt(sbPrepared, r, c);
+        $('sbTable').innerHTML = window.SheikhBahai.renderTable(sbPrepared, reading.index);
+        bindSheikhCells();
+        $('sbResult').innerHTML = window.SheikhBahai.renderResult(sbPrepared, reading);
+        appendSaveButton($('sbResult'), 'شیخ بهایی', sbPrepared.topic.title, () =>
+          `${sbPrepared.topic.title}\nحرف ${reading.letter}\n${reading.answer}\n${reading.tone}`
+        );
+      };
+    });
+  }
+
+  // ---- Varagh ----
+  function initVaraghSpreads() {
+    $('vrSpread').innerHTML = window.Varagh.SPREADS.map(s =>
+      `<option value="${s.id}">${s.title}</option>`
+    ).join('');
+  }
+
+  $('vrRun').onclick = () => {
+    const niyat = $('vrNiyat').value.trim();
+    const reading = window.Varagh.draw($('vrSpread').value);
+    $('vrResult').innerHTML = window.Varagh.render(reading, niyat);
+    appendSaveButton($('vrResult'), 'فال ورق', reading.spread.title, () =>
+      window.Varagh.plain(reading, niyat)
+    );
   };
 
   // ---- Zayche ----
@@ -339,5 +394,7 @@
   initRamalTopics();
   initAfTopics();
   initZyQuestions();
+  initSheikhTopics();
+  initVaraghSpreads();
   go('home');
 })();
