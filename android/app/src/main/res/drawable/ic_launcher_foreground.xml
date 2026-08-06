@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Balance beam -->
+    <path
+        android:fillColor="#E2A83A"
+        android:pathData="M20,52h68v4h-68z" />
+    <path
+        android:fillColor="#E2A83A"
+        android:pathData="M52,28h4v40h-4z" />
+    <!-- Left pan -->
+    <path
+        android:fillColor="#F3E6C8"
+        android:pathData="M24,56c0,0 8,14 20,14c-12,0 -20,-14 -20,-14z" />
+    <!-- Right pan -->
+    <path
+        android:fillColor="#F3E6C8"
+        android:pathData="M64,56c0,0 8,14 20,14c-12,0 -20,-14 -20,-14z" />
+    <path
+        android:fillColor="#E2A83A"
+        android:pathData="M50,24c0,0 4,-6 8,0c-4,0 -8,0 -8,0z" />
+</vector>

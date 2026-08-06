@@ -1,27 +1,34 @@
-# App-fal
+# App-fal / میزان
 
-موتور و مشخصات **جفر + میزان** برای استخراج جواب از سؤال.
+اپلیکیشن استخراج جواب **جفری با میزان**.
 
-## وضعیت
+## اندروید
 
-نسخه فعلی شامل:
-
-- جداول پایه: `data/jafr_core.json`
-- مشخصات قوانین اصلی: `docs/JAFR_MIZAN_SPEC.md`
-- موتور MVP: `src/jafr/core.py`
-
-## اجرا
+پروژه کامل Kotlin + Jetpack Compose در پوشه `android/`:
 
 ```bash
-PYTHONPATH=src python -m jafr.core "آیا این کار خیر است"
+# ساخت APK
+cd android
+./gradlew assembleDebug
+# خروجی: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## تست
+یا در Android Studio پوشه `android/` را Open کنید و Run بزنید.
+
+- شناسه: `com.appfal.mizan`
+- حداقل اندروید: 8.0 (API 26)
+- راهنما: `android/README.md`
+
+## موتور قوانین (پایتون)
 
 ```bash
-PYTHONPATH=src python -m pytest tests -q
+PYTHONPATH=src python3 -m jafr.core "آیا این کار خیر است"
+PYTHONPATH=src python3 -m pytest tests -q
 ```
 
-## خط لوله MVP
+- مشخصات: `docs/JAFR_MIZAN_SPEC.md`
+- جداول: `data/jafr_core.json`
 
-سؤال → حروف → مداخل → بسط ملفوظی → تخلیص → نظیره → میزان (صدر/مؤخر) → مستحصله → نظیره نهایی
+## جریان MVP
+
+سؤال → حروف → مداخل → بسط ملفوظی → تخلیص → نظیره → میزان → مستحصله → نامزد نطق

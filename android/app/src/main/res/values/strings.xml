@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">میزان</string>
+    <string name="brand">میزان</string>
+    <string name="tagline">استخراج جواب جفری با میزان حروف</string>
+    <string name="question_hint">سؤال خود را بنویسید…</string>
+    <string name="ask">استخراج جواب</string>
+    <string name="result_title">نتیجه میزان</string>
+    <string name="empty_question">لطفاً سؤال را وارد کنید</string>
+</resources>

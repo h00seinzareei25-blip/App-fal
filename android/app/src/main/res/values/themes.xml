@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MizanFal" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#0B1F1A</item>
+        <item name="android:navigationBarColor">#0B1F1A</item>
+        <item name="android:windowBackground">#0B1F1A</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
